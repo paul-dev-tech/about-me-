@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Jhon Paul B. Arquilos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="t-green">
+
+  <!-- Top menu -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Jhon Paul B. Arquilos</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">All About Myself</a></li>
+        <li><a href="passion.html">Passion</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="future.html">Future Plan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page title banner -->
+  <section class="banner">
+    <div class="wrap hero">
+      <div>
+        <h1><span class="tab">Jhon Paul B. Arquilos</span></h1>
+        <p class="lead">I'm a 22-year-old college student taking BIT major in Electronics. I enjoy learning how technology works, and I play online games to relax.</p>
+      </div>
+      <table class="datasheet">
+        <caption>Profile</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Name</th>
+            <td>Jhon Paul B. Arquilos</td>
+          </tr>
+          <tr>
+            <th scope="row">Age</th>
+            <td>22 years old</td>
+          </tr>
+          <tr>
+            <th scope="row">Status</th>
+            <td>College student</td>
+          </tr>
+          <tr>
+            <th scope="row">Course</th>
+            <td>BIT major in Electronics</td>
+          </tr>
+          <tr>
+            <th scope="row">Hobby</th>
+            <td>Playing online games</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Page content -->
+  <main class="wrap">
+    <section>
+      <h2>My philosophy in life</h2>
+      <blockquote>Stay kind, stay calm, and keep learning.</blockquote>
+    </section>
+
+    <section>
+      <h2>Music</h2>
+      <div class="player">
+        <button id="play" type="button" aria-label="Play music">Play</button>
+        <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song position">
+        <span id="time">0:00</span>
+        <audio id="audio" src="music/my-song.mp3" preload="metadata"></audio>
+      </div>
+      <p id="player-note" class="note" hidden>No song found yet. Add an MP3 named my-song.mp3 to the music folder.</p>
+    </section>
+
+    <section>
+      <h2>Explore my website</h2>
+      <ul class="links">
+        <li>
+          <a class="c-green" href="about.html">
+            <strong>All About Myself</strong>
+            <span>My milestones and favorite memories</span>
+          </a>
+        </li>
+        <li>
+          <a class="c-coral" href="passion.html">
+            <strong>Passion</strong>
+            <span>Online games and electronics</span>
+          </a>
+        </li>
+        <li>
+          <a class="c-blue" href="family.html">
+            <strong>Family</strong>
+            <span>The people who shaped me</span>
+          </a>
+        </li>
+        <li>
+          <a class="c-mustard" href="journey.html">
+            <strong>Journey</strong>
+            <span>My path from elementary to college</span>
+          </a>
+        </li>
+        <li>
+          <a class="c-mustard" href="future.html">
+            <strong>Future Plan</strong>
+            <span>Where I want to go</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>© <span id="year">2026</span> Jhon Paul B. Arquilos. BIT major in Electronics.</footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

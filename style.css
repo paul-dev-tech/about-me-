@@ -1,0 +1,381 @@
+/* ===== Colors ===== */
+:root {
+  --cream: #f6f0e1;
+  --banner: #f1e3b5;
+  --card: #fffaf0;
+  --ink: #2e2c28;
+  --muted: #645d52;
+  --line: #e0d5ba;
+  --green: #79b53f;
+  --coral: #f0706a;
+  --blue: #4aa3d6;
+  --mustard: #d8a43b;
+  --accent: var(--green);
+}
+
+/* Each page sets its own accent color */
+.t-coral {
+  --accent: var(--coral);
+}
+
+.t-blue {
+  --accent: var(--blue);
+}
+
+.t-mustard {
+  --accent: var(--mustard);
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+h1,
+h2,
+.brand,
+caption,
+.links strong {
+  font-family: "Bricolage Grotesque", Georgia, sans-serif;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.wrap {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+}
+
+/* ===== Top menu ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: #fffdf7;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  padding: 0.2rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--coral);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ===== Title banner ===== */
+.banner {
+  padding: 2.6rem 0;
+  background: var(--banner);
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.tab {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.lead {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ===== Page content ===== */
+main {
+  padding-top: 2.2rem;
+  padding-bottom: 3rem;
+}
+
+main > section,
+main > .two,
+main > table {
+  margin-bottom: 2.2rem;
+}
+
+h2 {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.3rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* ===== Tables ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+caption {
+  caption-side: top;
+  padding: 0.5rem 0.9rem;
+  font-weight: 800;
+  text-align: left;
+  background: var(--accent);
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody th,
+.datasheet th {
+  width: 9rem;
+  font-weight: 600;
+}
+
+thead th {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ===== Quote ===== */
+blockquote {
+  margin: 0;
+  padding: 1.1rem 1.4rem;
+  font-size: 1.15rem;
+  background: var(--card);
+  border-left: 6px solid var(--accent);
+}
+
+/* ===== Music player ===== */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+button,
+.back {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--green);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover,
+.back:hover {
+  filter: brightness(0.92);
+}
+
+#seek {
+  flex: 1;
+  accent-color: var(--green);
+}
+
+#time {
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+/* ===== Page links on Home ===== */
+.links {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--green);
+  border-radius: 6px;
+}
+
+.links a.c-coral {
+  border-left-color: var(--coral);
+}
+
+.links a.c-blue {
+  border-left-color: var(--blue);
+}
+
+.links a.c-mustard {
+  border-left-color: var(--mustard);
+}
+
+.links a:hover {
+  background: #fff;
+}
+
+.links strong {
+  font-size: 1.15rem;
+}
+
+.links span {
+  color: var(--muted);
+}
+
+/* ===== Lists and boxes ===== */
+.plain {
+  padding-left: 1.2rem;
+}
+
+.plain li {
+  margin: 0.3rem 0;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.two section {
+  padding: 1.2rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--accent);
+}
+
+/* ===== Journey timeline ===== */
+.timeline {
+  margin: 0 0 2rem;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+  border-left: 3px solid var(--accent);
+}
+
+.timeline li {
+  position: relative;
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -2.35rem;
+  top: 1.3rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--accent);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+}
+
+.timeline p {
+  margin: 0;
+}
+
+/* ===== Footer ===== */
+footer {
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Phones ===== */
+@media (max-width: 700px) {
+  .hero,
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .player {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
