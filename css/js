@@ -1,0 +1,27 @@
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Music player (Home page only)
+const audio = document.getElementById("audio");
+if (audio) {
+  const playBtn = document.getElementById("play");
+  const seek = document.getElementById("seek");
+  const time = document.getElementById("time");
+  const note = document.getElementById("player-note");
+  const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) { audio.play().catch(() => { note.hidden = false; }); }
+    else { audio.pause(); }
+  });
+  audio.addEventListener("play", () => { playBtn.textContent = "Pause"; playBtn.setAttribute("aria-label", "Pause music"); });
+  audio.addEventListener("pause", () => { playBtn.textContent = "Play"; playBtn.setAttribute("aria-label", "Play music"); });
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+    time.textContent = fmt(audio.currentTime);
+  });
+  seek.addEventListener("input", () => {
+    if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+  });
+  audio.addEventListener("error", () => { note.hidden = false; });
+}
